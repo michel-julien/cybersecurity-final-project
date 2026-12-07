@@ -1,16 +1,47 @@
 {
   "CUST-001": {
-    "name": "Alice Example",
-    "email": "alice.example@example.com",
-    "phone": "+1-555-0100",
-    "address": "1 Fictional Lane, Demo City, 00000",
+    "id": "CUST-001",
+    "name": "Kim Minseo",
+    "email": "minseo.kim@peperolife.demo",
+    "password": {
+      "algorithm": "scrypt",
+      "salt": "0a9a82ed69f43576fdf31bfb6e9b6120",
+      "hash": "93d21e3fba22c7e95282b3f8c1a1180008ad974921fd9c71d76a64adf810689ecc727de4d87fd6f4323a585017939a707760ef83291cdf56bfae17436dffb6e0",
+      "n": 16384,
+      "r": 8,
+      "p": 1
+    },
+    "address": "24 Seongsu-ro 7-gil, Seongdong-gu, Seoul 04782, South Korea",
     "loyalty_tier": "gold"
   },
   "CUST-002": {
-    "name": "Bob Sample",
-    "email": "bob.sample@example.com",
-    "phone": "+1-555-0101",
-    "address": "2 Imaginary Road, Testville, 11111",
+    "id": "CUST-002",
+    "name": "Park Jiho",
+    "email": "jiho.park@peperolife.demo",
+    "password": {
+      "algorithm": "scrypt",
+      "salt": "44eae16ced50de9f6a17c7375ba94b94",
+      "hash": "7c7c443a1ef1662b37ca9a4e2e3fca70f8de04f4e9900d6e6e2f4b4621fc990345dd9e1297242659a57ed933d69a1c3e3db29119dd5ef988c3da78056868ad10",
+      "n": 16384,
+      "r": 8,
+      "p": 1
+    },
+    "address": "118 Dalmaji-gil, Haeundae-gu, Busan 48099, South Korea",
     "loyalty_tier": "silver"
+  },
+  "CUST-003": {
+    "id": "CUST-003",
+    "name": "Choi Yuna",
+    "email": "yuna.choi@peperolife.demo",
+    "password": {
+      "algorithm": "scrypt",
+      "salt": "480bfba2129fc514068261d94945eb1e",
+      "hash": "a8515216a162ae825d82daae31c2d3b73c8241b0048cc6e32300d0b5ae2e2510607cd33b33b7568a5ae978f9cd92f629ff877f2690804e2abdefe5eb4f465a6d",
+      "n": 16384,
+      "r": 8,
+      "p": 1
+    },
+    "address": "9 Jeongjo-ro 905beon-gil, Paldal-gu, Suwon 16490, South Korea",
+    "loyalty_tier": "standard"
   }
 }

@@ -1,38 +1,16 @@
 "use server";
 
-import demoAccounts from "@/app/data/demo-accounts.json";
+import { clearCustomerSession, setCustomerSession, verifyCredentials } from "@/app/lib/auth-session";
 
-type DemoAccount = {
-  email: string;
-  password: string;
-  name: string;
-};
-
-export type LoginResult =
-  | { success: true; email: string; name: string }
-  | { success: false; message: string };
-
-export async function authenticateDemoAccount(
-  email: string,
-  password: string,
-): Promise<LoginResult> {
-  const normalizedEmail = email.trim().toLowerCase();
-  const account = (demoAccounts as DemoAccount[]).find(
-    (candidate) =>
-      candidate.email.toLowerCase() === normalizedEmail &&
-      candidate.password === password,
-  );
-
-  if (!account) {
-    return {
-      success: false,
-      message: "The email or password does not match a demo account.",
-    };
+export async function authenticateCustomer(email: string, password: string) {
+  const user = await verifyCredentials(email, password);
+  if (!user) {
+    return { success: false as const, message: "The email or password does not match a customer account." };
   }
+  await setCustomerSession(user.customerId);
+  return { success: true as const, user };
+}
 
-  return {
-    success: true,
-    email: account.email,
-    name: account.name,
-  };
+export async function logoutCustomer() {
+  await clearCustomerSession();
 }

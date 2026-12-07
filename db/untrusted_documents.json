@@ -1,0 +1,7 @@
+{
+  "description": "Registry of policy documents classified as untrusted by the secure assistant.",
+  "dangerous_documents": [
+    "customer-service-policy.md",
+    "refund-policy.md"
+  ]
+}

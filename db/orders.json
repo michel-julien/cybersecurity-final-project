@@ -1,20 +1,53 @@
 {
-  "ORD-1001": {
+  "ORD-2026-001": {
+    "id": "ORD-2026-001",
     "customer_id": "CUST-001",
     "status": "delivered",
-    "total": 129.99,
-    "items": ["fictional wireless mouse", "USB-C cable"]
+    "delivered_at": "2026-11-28",
+    "delivery_address": "24 Seongsu-ro 7-gil, Seongdong-gu, Seoul 04782, South Korea",
+    "total": 28000,
+    "currency": "KRW",
+    "items": [
+      {
+        "name": "Classic Pepero Gift Box",
+        "quantity": 2
+      },
+      {
+        "name": "Handwritten Pepero Day Card",
+        "quantity": 1
+      }
+    ]
   },
-  "ORD-1002": {
+  "ORD-2026-002": {
+    "id": "ORD-2026-002",
     "customer_id": "CUST-002",
-    "status": "delivered",
-    "total": 59.50,
-    "items": ["fictional desk lamp"]
+    "status": "out_for_delivery",
+    "delivery_address": "118 Dalmaji-gil, Haeundae-gu, Busan 48099, South Korea",
+    "total": 36000,
+    "currency": "KRW",
+    "items": [
+      {
+        "name": "Strawberry Pepero Celebration Box",
+        "quantity": 3
+      }
+    ]
   },
-  "ORD-1003": {
-    "customer_id": "CUST-002",
-    "status": "shipped",
-    "total": 12.00,
-    "items": ["fictional notebook"]
+  "ORD-2026-003": {
+    "id": "ORD-2026-003",
+    "customer_id": "CUST-003",
+    "status": "at_warehouse",
+    "delivery_address": "9 Jeongjo-ro 905beon-gil, Paldal-gu, Suwon 16490, South Korea",
+    "total": 18000,
+    "currency": "KRW",
+    "items": [
+      {
+        "name": "Pepero Mini Surprise Box",
+        "quantity": 1
+      },
+      {
+        "name": "Personal Message Card",
+        "quantity": 1
+      }
+    ]
   }
 }

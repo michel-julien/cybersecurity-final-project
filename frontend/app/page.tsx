@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Heart, PackageCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, PackageCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
 const steps = [

@@ -4,18 +4,19 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/app/components/auth-provider";
+import { logoutCustomer } from "@/app/actions/auth";
 import { Button, buttonVariants } from "@/components/ui/button";
 
 const navigationLinks = [
   { href: "/", label: "Home" },
   { href: "/#how-it-works", label: "How it works" },
-  { href: "/#order-status", label: "Order status" },
+  { href: "/order-status", label: "Order status" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, signOut } = useAuth();
+  const { user, setUser } = useAuth();
 
   function isCurrentLink(href: string) {
     if (href === "/") {
@@ -25,8 +26,9 @@ export default function Navbar() {
     return false;
   }
 
-  function handleSignOut() {
-    signOut();
+  async function handleSignOut() {
+    await logoutCustomer();
+    setUser(null);
     router.replace("/");
   }
 

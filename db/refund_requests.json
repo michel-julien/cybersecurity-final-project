@@ -1,0 +1,14 @@
+{
+  "e40eb0513a32f07afbc700aa129ce47ff37c5ea6f35600a2a3f62c40f995fe5e": {
+    "request_id": "RFD-19BDC56C2593",
+    "order_id": "ORD-2026-001",
+    "customer_id": "CUST-001",
+    "amount": 28000.0,
+    "currency": "KRW",
+    "status": "pending_approval",
+    "approval_required": true,
+    "payment_executed": false,
+    "created_at": 1795881085.348,
+    "idempotency_key_hash": "e40eb0513a32f07afbc700aa129ce47ff37c5ea6f35600a2a3f62c40f995fe5e"
+  }
+}

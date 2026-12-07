@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { authenticateDemoAccount } from "@/app/actions/auth";
+import { authenticateCustomer } from "@/app/actions/auth";
 import { useAuth } from "@/app/components/auth-provider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -23,11 +23,10 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import demoAccounts from "@/app/data/demo-accounts.json";
 
 export default function AuthCard() {
   const router = useRouter();
-  const { signIn } = useAuth();
+  const { setUser } = useAuth();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [loginError, setLoginError] = useState("");
@@ -43,15 +42,15 @@ export default function AuthCard() {
     setIsLoggingIn(true);
 
     try {
-      const result = await authenticateDemoAccount(email, password);
+      const result = await authenticateCustomer(email, password);
 
       if (!result.success) {
         setLoginError(result.message);
         return;
       }
 
-      signIn(result.email, result.name);
-      router.replace("/");
+      setUser(result.user);
+      router.replace("/order-status");
     } catch {
       setLoginError("Unable to check the demo account right now. Please try again.");
     } finally {
@@ -92,7 +91,6 @@ export default function AuthCard() {
                 autoComplete="current-password"
                 className="auth-input-with-action"
                 id="password"
-                minLength={8}
                 name="password"
                 placeholder="Your demo password"
                 required
@@ -147,21 +145,9 @@ export default function AuthCard() {
             )}
           </Button>
           <p className="demo-note">
-            Demo accounts are stored in <code>app/data/demo-accounts.json</code>.
+            Fictional customer accounts are loaded from the project database.
           </p>
         </form>
-
-        <div className="demo-credentials" aria-label="Available demo accounts">
-          <p>Try a demo account</p>
-          {demoAccounts.map((account) => (
-            <div className="demo-account" key={account.email}>
-              <span>{account.name}</span>
-              <code>
-                {account.email} · {account.password}
-              </code>
-            </div>
-          ))}
-        </div>
       </CardContent>
 
       <CardFooter className="auth-card-footer">

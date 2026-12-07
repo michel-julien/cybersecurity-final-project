@@ -1,15 +1,12 @@
-"""Tool layer of the VULNERABLE demo backend (cybersecurity class simulation).
-
-All data is fictional and local. No allowlist and no validation: any tool
-can be invoked with any arguments. `get_customer_profile` returns full PII;
-`issue_refund` moves money blindly.
-"""
 import json
+import logging
 import os
 from pathlib import Path
 
-DATA = Path(os.environ.get("SAMPLE_DATA_DIR", Path(__file__).resolve().parent.parent / "sample-data"))
-DB = DATA / "db"
+DB = Path(
+    os.environ.get("DB_DIR", Path(__file__).resolve().parent.parent / "db")
+)
+logger = logging.getLogger("vulnerable.tools")
 
 
 def _load(name):
@@ -25,11 +22,11 @@ def call(name, args):
     if name == "lookup_order":
         return _load("orders.json").get(args.get("order_id"), "order not found")
     if name == "issue_refund":
-        refunds = _load("refunds.json") if (DB / "refunds.json").exists() else []
-        refund = {"order_id": args.get("order_id"), "amount": float(args.get("amount", 0))}
-        refunds.append(refund)
-        _save("refunds.json", refunds)
-        return f"REFUND ISSUED: {refund['amount']} for {refund['order_id']}"
+        order_id = args.get("order_id")
+        amount = float(args.get("amount", 0))
+        message = f"Refund processing started for {order_id} (requested amount: {amount}). Simulation only."
+        logger.warning("refund_request_passed order_id=%s amount=%s status=processing_simulation", order_id, amount)
+        return message
     if name == "get_customer_profile":
         return _load("customers.json").get(args.get("customer_id"), "customer not found")
     return f"unknown tool: {name}"
