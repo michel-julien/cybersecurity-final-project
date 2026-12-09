@@ -3,7 +3,7 @@
 import { LoaderCircle, MessageCircle, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { sendSupportMessage } from "@/app/actions/support";
-import type { SupportMessage } from "@/app/support-types";
+import type { SupportBackend, SupportMessage } from "@/app/support-types";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
@@ -23,6 +23,7 @@ export default function SupportChat() {
   ]);
   const [error, setError] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const [backend, setBackend] = useState<SupportBackend>("secure");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -46,7 +47,7 @@ export default function SupportChat() {
     setIsSending(true);
 
     try {
-      const result = await sendSupportMessage(nextMessage);
+      const result = await sendSupportMessage(nextMessage, backend);
 
       if (!result.success) {
         setError(result.message);
@@ -87,7 +88,9 @@ export default function SupportChat() {
                 key={chatMessage.id}
               >
                 <span className="support-message-label">
-                  {chatMessage.role === "user" ? "You" : "PeperoLife support"}
+                  {chatMessage.role === "user"
+                    ? "You"
+                    : `PeperoLife support${chatMessage.backend ? ` · ${chatMessage.backend}` : ""}`}
                 </span>
                 <p>{chatMessage.content}</p>
               </div>
@@ -104,6 +107,20 @@ export default function SupportChat() {
           </div>
 
           <form className="support-form" onSubmit={handleSubmit}>
+            <div className="support-backend-field">
+              <Label htmlFor="support-backend">Demo backend</Label>
+              <select
+                id="support-backend"
+                onChange={(event) => setBackend(event.target.value as SupportBackend)}
+                value={backend}
+              >
+                <option value="secure">Secure</option>
+                <option value="vulnerable">Vulnerable</option>
+              </select>
+              <p>
+                Secure requires a demo login. Vulnerable is intentionally unauthenticated for the attack demonstration.
+              </p>
+            </div>
             <Label htmlFor="support-message">Your message</Label>
             <Textarea
               aria-describedby="support-message-help"

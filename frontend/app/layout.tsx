@@ -13,6 +13,8 @@ export const metadata: Metadata = {
     "Send thoughtful Pepero gifts, notes, and smiles across South Korea with PeperoLife.",
 };
 
+export const instant = false;
+
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const currentUser = await getCurrentCustomer();
   return (

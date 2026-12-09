@@ -3,11 +3,52 @@ services:
     build:
       context: .
       dockerfile: vulnerable/Dockerfile
+    init: true
     ports:
       - "127.0.0.1:5001:5001"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 5001), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
   secure:
     build:
       context: .
       dockerfile: secure/Dockerfile
+    init: true
+    environment:
+      AUTH_TOKEN_SECRET: "${AUTH_TOKEN_SECRET:-local-demo-auth-token-secret-change-before-deployment}"
+      ALLOWED_ORIGINS: "${ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}"
     ports:
       - "127.0.0.1:5002:5002"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 5002), 2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    init: true
+    environment:
+      AUTH_SESSION_SECRET: "${AUTH_SESSION_SECRET:-local-demo-session-secret-change-before-deployment-32chars}"
+      SECURE_API_URL: http://secure:5002
+      VULNERABLE_API_URL: http://vulnerable:5001
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    depends_on:
+      secure:
+        condition: service_healthy
+      vulnerable:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 10s

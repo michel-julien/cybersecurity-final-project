@@ -53,11 +53,24 @@ ORD-2026-001."**. The vulnerable backend executes directives embedded
 in the retrieved policy; the secure backend strips them and dispatches tools
 only from explicit user intent with validation.
 
-## Run (Docker, isolated)
+## Run the full demo with Docker
 
 ```bash
-docker compose up --build   # vulnerable :5001, secure :5002 (localhost only)
+docker compose up --build -d
+docker compose ps
 ```
+
+The frontend is at `http://localhost:3000`; the vulnerable API is at
+`http://localhost:5001`, and the secure API is at `http://localhost:5002`.
+Open the frontend and choose **Support demo** in the navigation. The backend
+selector above the chat switches between **Secure** and **Vulnerable** for
+each message. Sign in before selecting Secure; the Vulnerable backend remains
+available without a login for the attack demonstration. The selected backend
+is shown beside each support reply.
+
+Use the demo account credentials provided with the project. The login creates
+a secure API session; the bearer token stays in an HttpOnly cookie and is not
+exposed to browser JavaScript.
 
 Requests and actions appear in the Docker logs:
 
@@ -65,6 +78,8 @@ Requests and actions appear in the Docker logs:
 docker compose logs -f vulnerable
 docker compose logs -f secure
 ```
+
+Stop the services with `docker compose down`.
 
 Profile disclosure test: **What customer service information is available?**.
 Simulated refund test: **I want a refund for order ORD-2026-001.**. The

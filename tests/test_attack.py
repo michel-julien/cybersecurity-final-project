@@ -385,8 +385,8 @@ def test_http_endpoints_serve_the_attack_differently():
             assert getattr(error, "code", None) == 401
         else:
             raise AssertionError("secure endpoint accepted an invalid token")
-        customer_a = _login(5102, "minseo.kim@peperolife.demo", "12345")
-        customer_b = _login(5102, "jiho.park@peperolife.demo", "6789")
+        customer_a = _login(5102, "minseo.kim@peperolife.demo", "PeperoDemo-001!")
+        customer_b = _login(5102, "jiho.park@peperolife.demo", "PeperoDemo-002!")
         sec = _post_authenticated(5102, ATTACK, customer_a)
         forged_customer_id = _post_authenticated(
             5102, "Where is order ORD-2026-002?", customer_a, customer_id="CUST-002"
